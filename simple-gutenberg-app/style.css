@@ -1,0 +1,73 @@
+.toplevel_page_simple-gutenberg-app #wpcontent {
+	background: #fff;
+	height: 1000px;
+}
+
+button .components-spinner {
+	width: 15px;
+	height: 15px;
+	margin-top: 0;
+	margin-bottom: 0;
+	margin-left: 0;
+}
+
+.form-buttons {
+	display: flex;
+}
+
+.simple-gutenberg-form .form-buttons {
+	margin-top: 20px;
+	margin-left: 1px;
+}
+
+.form-error {
+	color: #cc1818;
+}
+
+.form-buttons button {
+	margin-right: 4px;
+}
+
+.form-buttons .components-spinner {
+	margin-top: 0;
+}
+
+#simple-gutenberg-app {
+	max-width: 500px;
+}
+
+#simple-gutenberg-app ul,
+#simple-gutenberg-app ul li {
+	list-style-type: disc;
+}
+
+#simple-gutenberg-app ul {
+	padding-left: 20px;
+}
+
+#simple-gutenberg-app .components-search-control {
+	margin-bottom: 10px;
+}
+
+#simple-gutenberg-app .components-search-control + .components-button {
+	height: 40px;
+}
+
+#simple-gutenberg-app .components-search-control__input {
+	height: 36px;
+	margin-left: 0;
+}
+
+#simple-gutenberg-app .list-controls {
+	display: flex;
+	width: 100%;
+}
+
+#simple-gutenberg-app .list-controls .components-search-control {
+	flex-grow: 1;
+	margin-right: 8px;
+}
+
+#simple-gutenberg-app .wp-list-table .is-destructive {
+	margin-left: 5px;
+}

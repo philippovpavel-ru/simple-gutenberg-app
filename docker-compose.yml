@@ -1,0 +1,69 @@
+version: '3.9'
+services:
+  mysql:
+    image: mysql:latest
+    restart: no
+    environment:
+      MYSQL_ROOT_PASSWORD: wordpress
+      MYSQL_DATABASE: wordpress-db
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+    ports:
+      - "3310:3306"
+    volumes:
+      - ./.srv/database:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    restart: no
+    environment:
+      WORDPRESS_DB_HOST: mysql:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress-db
+      PHPAVEL_MAILPIT: "1"
+      PHPAVEL_MAILPIT_HOST: mailpit
+      PHPAVEL_MAILPIT_PORT: "1025"
+      PHPAVEL_MAIL_FROM: no-reply@example.com
+    ports:
+      - "8000:80"
+    volumes:
+      - wordpress-core:/var/www/html
+      - ./simple-gutenberg-app/:/var/www/html/wp-content/plugins/simple-gutenberg-app/
+      - ./.srv/custom.ini:/usr/local/etc/php/conf.d/custom.ini
+      - ./.srv/mu-plugins/:/var/www/html/wp-content/mu-plugins/
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        mkdir -p /var/www/html/wp-content/uploads
+        chown -R www-data:www-data /var/www/html/wp-content/uploads
+        exec docker-entrypoint.sh apache2-foreground
+    depends_on:
+      - mysql
+      - mailpit
+    links:
+      - mysql
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: no
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      MYSQL_USERNAME: wordpress
+      MYSQL_ROOT_PASSWORD: wordpress
+      PMA_HOST: mysql
+    ports:
+      - "8181:80"
+    depends_on:
+      - mysql
+    links:
+      - mysql
+
+volumes:
+  wordpress-core:
